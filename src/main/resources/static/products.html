@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" class="light" data-page="products">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Products | Tara Computers</title>
+  <meta name="description"
+        content="Browse laptops, desktops, routers, CCTV cameras and printers at Tara Computers with filters by brand, price, rating and availability." />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        rel="stylesheet" />
+        <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24;
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#135bec",
+            "background-light": "#f6f6f8",
+            "background-dark": "#101622",
+          },
+          fontFamily: {
+            display: ["Manrope", "sans-serif"],
+          },
+          borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-gray-100">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+  <div class="flex h-full grow flex-col">
+    <!-- Header -->
+    <header
+      class="sticky top-0 z-50 flex items-center justify-between border-b border-gray-200/80 dark:border-gray-800/80
+             px-4 sm:px-8 md:px-10 py-3 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+      <div class="flex items-center gap-8">
+        <a href="index.html" class="flex items-center gap-3 text-gray-900 dark:text-white">
+          <div class="size-6 text-primary">
+            <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z"
+                fill="currentColor"></path>
+            </svg>
+          </div>
+          <h2 class="text-xl font-bold tracking-[-0.015em]">Tara Computers</h2>
+        </a>
+        <nav id="navLinks" class="hidden lg:flex items-center gap-8">
+          <a href="index.html"
+             class="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary">
+            Home
+          </a>
+          <a href="products.html"
+             class="text-sm font-medium text-primary">
+            Products
+          </a>
+          <a href="index.html#deals"
+             class="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary">
+            Deals
+          </a>
+          <a href="about.html"
+             class="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary">
+            About Us
+          </a>
+          <a href="contact.html"
+             class="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary">
+            Contact
+          </a>
+        </nav>
+      </div>
+      <div class="flex flex-1 justify-end items-center gap-3">
+        <label class="hidden md:flex flex-col min-w-40 !h-10 max-w-64">
+          <div class="flex w-full items-stretch rounded-lg h-full">
+            <div
+              class="flex items-center justify-center pl-3 rounded-l-lg bg-gray-100 dark:bg-gray-800
+                     text-gray-500 dark:text-gray-400">
+              <span class="material-symbols-outlined text-base">search</span>
+            </div>
+            <input
+              id="productSearch"
+              class="form-input flex-1 rounded-r-lg border-none bg-gray-100 dark:bg-gray-800
+                     text-sm text-gray-900 dark:text-gray-100 px-2
+                     placeholder:text-gray-500 dark:placeholder:text-gray-400
+                     focus:outline-0 focus:ring-2 focus:ring-primary focus:ring-inset"
+              placeholder="Search products..."
+              type="text" />
+          </div>
+        </label>
+        <div class="flex gap-1">
+          <button id="darkModeToggle"
+            class="flex h-10 items-center justify-center rounded-lg px-2.5
+                   text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">
+            <span class="material-symbols-outlined text-xl">dark_mode</span>
+          </button>
+          <button id="navToggle"
+            class="flex lg:hidden h-10 items-center justify-center rounded-lg px-2.5
+                   text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">
+            <span class="material-symbols-outlined text-xl">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile nav -->
+    <nav id="mobileNav"
+         class="lg:hidden hidden border-b border-gray-200/80 dark:border-gray-800/80
+                bg-background-light/95 dark:bg-background-dark/95 px-4 py-3 space-y-2">
+      <a href="index.html" class="block text-sm font-medium text-gray-600 dark:text-gray-400">Home</a>
+      <a href="products.html" class="block text-sm font-medium text-primary">Products</a>
+      <a href="index.html#deals" class="block text-sm font-medium text-gray-600 dark:text-gray-400">Deals</a>
+      <a href="about.html" class="block text-sm font-medium text-gray-600 dark:text-gray-400">About Us</a>
+      <a href="contact.html" class="block text-sm font-medium text-gray-600 dark:text-gray-400">Contact</a>
+    </nav>
+
+    <!-- Main -->
+    <main class="flex-1 px-4 sm:px-8 md:px-10 py-8 lg:py-10">
+      <div class="mx-auto max-w-6xl">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div>
+            <h1 class="text-2xl md:text-3xl font-bold tracking-[-0.02em]">Products</h1>
+            <p class="text-sm text-gray-500 dark:text-gray-400">
+              Browse by category, filter by brand, price, rating and more.
+            </p>
+          </div>
+          <span id="resultCount" class="text-xs md:text-sm text-gray-500 dark:text-gray-400">
+            Showing 0 products
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[260px,minmax(0,1fr)] gap-6">
+          <!-- Sidebar -->
+          <aside
+            class="rounded-xl bg-white dark:bg-gray-900/60 border border-gray-200 dark:border-gray-800 p-4 space-y-4">
+            <h2 class="text-sm font-semibold mb-1">Categories</h2>
+            <ul id="categoryList" class="space-y-1 text-sm">
+              <li data-category="Laptops"
+                  class="cursor-pointer flex items-center justify-between rounded-lg px-3 py-2
+                         bg-primary/10 text-primary dark:bg-primary/20">
+                <span class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-base">laptop_mac</span> Laptops
+                </span>
+                <span class="material-symbols-outlined text-sm">chevron_right</span>
+              </li>
+              <li data-category="Computers"
+                  class="cursor-pointer flex items-center justify-between rounded-lg px-3 py-2
+                         hover:bg-gray-100 dark:hover:bg-gray-800/80">
+                <span class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-base">desktop_windows</span> Computers
+                </span>
+                <span class="material-symbols-outlined text-sm">chevron_right</span>
+              </li>
+              <li data-category="Routers"
+                  class="cursor-pointer flex items-center justify-between rounded-lg px-3 py-2
+                         hover:bg-gray-100 dark:hover:bg-gray-800/80">
+                <span class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-base">router</span> Routers
+                </span>
+                <span class="material-symbols-outlined text-sm">chevron_right</span>
+              </li>
+              <li data-category="CCTV Cameras"
+                  class="cursor-pointer flex items-center justify-between rounded-lg px-3 py-2
+                         hover:bg-gray-100 dark:hover:bg-gray-800/80">
+                <span class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-base">video_camera_front</span> CCTV Cameras
+                </span>
+                <span class="material-symbols-outlined text-sm">chevron_right</span>
+              </li>
+              <li data-category="Printers"
+                  class="cursor-pointer flex items-center justify-between rounded-lg px-3 py-2
+                         hover:bg-gray-100 dark:hover:bg-gray-800/80">
+                <span class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-base">print</span> Printers
+                </span>
+                <span class="material-symbols-outlined text-sm">chevron_right</span>
+              </li>
+            </ul>
+
+            <hr class="border-gray-200 dark:border-gray-800 my-3" />
+
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1 flex items-center gap-1">
+                  <span class="material-symbols-outlined text-base">branding_watermark</span>
+                  Brand
+                </label>
+                <div class="relative">
+                  <select id="brandFilter"
+                          class="w-full rounded-lg border-gray-300 dark:border-gray-700
+                                 bg-gray-50 dark:bg-gray-900/60 text-sm pl-10 pr-4 py-2 appearance-none
+                                 focus:ring-2 focus:ring-primary focus:border-primary">
+                    <option value="">All brands</option>
+                  </select>
+                  <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                    <span class="material-symbols-outlined text-base">branding_watermark</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold mb-1 flex items-center gap-1">
+                  <span class="material-symbols-outlined text-base">category</span>
+                  Type
+                </label>
+                <div class="relative">
+                  <select id="typeFilter"
+                          class="w-full rounded-lg border-gray-300 dark:border-gray-700
+                                 bg-gray-50 dark:bg-gray-900/60 text-sm pl-10 pr-4 py-2 appearance-none
+                                 focus:ring-2 focus:ring-primary focus:border-primary">
+                    <option value="">All types</option>
+                    <option value="Gaming laptop">Gaming laptop</option>
+                    <option value="Business laptop">Business laptop</option>
+                    <option value="All-in-one">All-in-one</option>
+                    <option value="Wi-Fi router">Wi-Fi router</option>
+                    <option value="CCTV kit">CCTV kit</option>
+                    <option value="InkTank printer">InkTank printer</option>
+                    <option value="Laser printer">Laser printer</option>
+                  </select>
+                  <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                    <span class="material-symbols-outlined text-base">category</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold mb-1 flex items-center gap-1">
+                  <span class="material-symbols-outlined text-base">star</span>
+                  Minimum Rating
+                </label>
+                <div class="relative">
+                  <select id="ratingFilter"
+                          class="w-full rounded-lg border-gray-300 dark:border-gray-700
+                                 bg-gray-50 dark:bg-gray-900/60 text-sm pl-10 pr-4 py-2 appearance-none
+                                 focus:ring-2 focus:ring-primary focus:border-primary">
+                    <option value="">Any</option>
+                    <option value="3">3★ & up</option>
+                    <option value="4">4★ & up</option>
+                    <option value="4.5">4.5★ & up</option>
+                  </select>
+                  <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                    <span class="material-symbols-outlined text-base">star</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <input id="inStockFilter" type="checkbox"
+                       class="rounded border-gray-300 text-primary focus:ring-primary h-4 w-4"
+                       checked />
+                <label for="inStockFilter" class="text-xs text-gray-700 dark:text-gray-300 flex items-center gap-1">
+                  <span class="material-symbols-outlined text-base">inventory_2</span>
+                  In stock only
+                </label>
+              </div>
+
+              <button id="clearFiltersBtn"
+                      class="w-full mt-1 rounded-lg border border-gray-300 dark:border-gray-700
+                             text-xs font-semibold py-2 flex items-center justify-center gap-1
+                             hover:bg-gray-100 dark:hover:bg-gray-800">
+                <span class="material-symbols-outlined text-base">filter_alt_off</span>
+                Clear filters
+              </button>
+            </div>
+          </aside>
+
+          <!-- Products + top filters -->
+          <section class="space-y-4">
+            <div
+              class="rounded-xl bg-white dark:bg-gray-900/60 border border-gray-200 dark:border-gray-800 p-4 flex flex-col gap-4">
+              <!-- Search (mobile) -->
+              <div class="md:hidden">
+                <label class="flex flex-col min-w-40 !h-10">
+                  <div class="flex w-full items-stretch rounded-lg h-full">
+                    <div
+                      class="flex items-center justify-center pl-3 rounded-l-lg bg-gray-100 dark:bg-gray-800
+                             text-gray-500 dark:text-gray-400">
+                      <span class="material-symbols-outlined text-base">search</span>
+                    </div>
+                    <input
+                      id="productSearchMobile"
+                      class="form-input flex-1 rounded-r-lg border-none bg-gray-100 dark:bg-gray-800
+                             text-sm text-gray-900 dark:text-gray-100 px-2
+                             placeholder:text-gray-500 dark:placeholder:text-gray-400
+                             focus:outline-0 focus:ring-2 focus:ring-primary focus:ring-inset"
+                      placeholder="Search products..."
+                      type="text" />
+                  </div>
+                </label>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-col gap-1">
+                  <span class="text-xs font-semibold text-gray-700 dark:text-gray-300">Price Range</span>
+                  <div class="flex items-center gap-2">
+                    <input id="priceFilter" type="range" min="3000" max="120000" step="1000"
+                           class="w-40 accent-primary" value="120000" />
+                    <span id="priceFilterValue" class="text-xs text-gray-600 dark:text-gray-400"></span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+                  <span class="hidden sm:inline">View:</span>
+                  <button id="gridViewBtn"
+                          class="inline-flex items-center gap-1 rounded-lg px-2 py-1 border border-transparent
+                                 text-xs font-medium bg-gray-100 dark:bg-gray-800">
+                    <span class="material-symbols-outlined text-sm">grid_view</span> Grid
+                  </button>
+                  <button id="listViewBtn"
+                          class="inline-flex items-center gap-1 rounded-lg px-2 py-1 border border-transparent
+                                 text-xs font-medium hover:bg-gray-100 dark:hover:bg-gray-800">
+                    <span class="material-symbols-outlined text-sm">view_agenda</span> List
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Products grid -->
+            <div id="productsGrid"
+                 class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <!-- JS will inject cards -->
+            </div>
+
+            <!-- Compare panel -->
+
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer (same as index) -->
+    <footer class="bg-gray-900 dark:bg-background-dark text-white mt-8">
+      <div class="mx-auto max-w-6xl px-4 sm:px-8 md:px-10 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="size-6 text-primary">
+                <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z"
+                    fill="currentColor"></path>
+                </svg>
+              </div>
+              <h2 class="text-xl font-bold">Tara Computers</h2>
+            </div>
+            <p class="text-sm text-gray-400">
+              Your one-stop shop for laptops, desktops, CCTV, networking and printers – with reliable
+              service and support.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold mb-4">Quick Links</h3>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li><a href="index.html" class="hover:text-white">Home</a></li>
+              <li><a href="products.html" class="hover:text-white">Products</a></li>
+              <li><a href="about.html" class="hover:text-white">About</a></li>
+              <li><a href="contact.html" class="hover:text-white">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold mb-4">Contact Info</h3>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-lg mt-0.5">location_on</span>
+                <span>1st Floor, XYZ Complex, Main Road, Hyderabad, Telangana.</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-lg">email</span>
+                <span>info@taracomputers.in</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-lg">call</span>
+                <span>+91 99999 99999</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold mb-4">Store Timings</h3>
+            <p class="text-sm text-gray-400">Mon – Sat: 10:00 AM – 9:00 PM</p>
+            <p class="text-sm text-gray-400">Sun: 11:00 AM – 7:00 PM</p>
+            <div class="flex gap-4 mt-4">
+              <a href="https://www.facebook.com/taracomputers" target="_blank" class="text-gray-400 hover:text-white">
+                <svg class="size-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M22.675 0h-21.35C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.407 24 24 23.407 24 22.676V1.325C24 .593 23.407 0 22.675 0z" />
+                </svg>
+              </a>
+              <a href="https://www.instagram.com/taracomputers" target="_blank" class="text-gray-400 hover:text-white">
+                <svg class="size-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.585-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.585-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919C2.173 15.585 2.162 15.205 2.162 12s.011-3.585.069-4.85C2.38 3.795 3.896 2.25 7.15 2.1 8.416 2.042 8.794 2.03 12 2.03zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.053.014 8.333 0 8.741 0 12s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.981 6.98C8.333 23.986 8.741 24 12 24s3.667-.014 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98.058-1.28.072-1.688.072-4.947s-.014-3.667-.072-4.947C23.727 2.69 21.31.273 16.947.073 15.667.014 15.259 0 12 0zm0 5.838A6.162 6.162 0 105.838 12 6.162 6.162 0 0012 5.838zM12 18c-3.309 0-6-2.691-6-6s2.691-6 6-6a6 6 0 010 12zm7.2-11.845a1.44 1.44 0 11-2.881 0 1.44 1.44 0 012.881 0z" />
+                </svg>
+              </a>
+              <a href="https://twitter.com/taracomputers" target="_blank" class="text-gray-400 hover:text-white">
+                <svg class="size-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                </svg>
+              </a>
+              <a href="https://www.linkedin.com/company/taracomputers" target="_blank" class="text-gray-400 hover:text-white">
+                <svg class="size-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="mt-8 border-t border-gray-800 pt-6 text-center text-sm text-gray-500">
+          <p>© <span id="year"></span> Tara Computers. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- WhatsApp FAB -->
+  <a href="https://wa.me/919999999999"
+     class="fixed bottom-6 right-6 flex items-center justify-center size-14 bg-green-500 rounded-full text-white shadow-lg hover:bg-green-600 transition-colors">
+    <svg class="size-8" fill="currentColor" viewBox="0 0 24 24">
+      <path
+        d="M.057 24l1.687-6.163C.703 16.003.156 13.958.157 11.86.16 5.304 5.495-.031 12.05-.031c3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.894 11.892-1.99-.001-3.951-.5-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.886-.001 2.267.655 4.398 1.908 6.161.21.287.214.635.003.928l-1.17 4.253 4.35-1.14.305.175z" />
+    </svg>
+  </a>
+</div>
+
+<script src="products.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

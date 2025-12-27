@@ -1,0 +1,15 @@
+target/
+.idea/
+*.iml
+.git/
+.gitignore
+README.md
+DEPLOYMENT_GUIDE.md
+QUICK_DEPLOY.md
+DOCKER_DEPLOY.md
+PRODUCTION_SETUP.md
+*.md
+.env
+*.log
+logs/
+
